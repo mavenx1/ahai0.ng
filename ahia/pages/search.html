@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search – AHIA.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .search-page { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 104px); }
+    .filter-sidebar { background: #fff; border-right: 1px solid var(--border); padding: 20px; position: sticky; top: 64px; height: calc(100vh - 104px); overflow-y: auto; }
+    .filter-sidebar::-webkit-scrollbar { width: 4px; }
+    .filter-sidebar::-webkit-scrollbar-track { background: transparent; }
+    .filter-sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .filter-section { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border-light); }
+    .filter-section:last-child { border-bottom: none; margin-bottom: 0; }
+    .filter-title { font-weight: 700; font-size: 13px; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; letter-spacing: 0.02em; text-transform: uppercase; }
+    .filter-title button { background: none; border: none; font-size: 11px; color: var(--primary); cursor: pointer; font-weight: 600; }
+    .filter-check { display: flex; align-items: center; gap: 9px; padding: 6px 0; cursor: pointer; transition: var(--transition); }
+    .filter-check:hover .filter-check-label { color: var(--primary); }
+    .filter-check input[type="checkbox"] { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+    .filter-check-label { font-size: 13px; color: var(--text-secondary); flex: 1; }
+    .filter-check-count { font-size: 11px; color: var(--text-muted); background: var(--surface-alt); padding: 1px 7px; border-radius: var(--radius-full); }
+    .price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .price-input-wrap { position: relative; }
+    .price-input-wrap span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--text-muted); }
+    .price-input-wrap input { width: 100%; padding: 8px 10px 8px 22px; border: 1.5px solid var(--border); border-radius: var(--radius-md); font-size: 13px; transition: var(--transition); }
+    .price-input-wrap input:focus { border-color: var(--primary); outline: none; }
+    .filter-state-select { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-md); font-size: 13px; color: var(--text-secondary); appearance: none; background: #fff url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; cursor: pointer; }
+    .filter-state-select:focus { border-color: var(--primary); outline: none; }
+    .apply-filter-btn { width: 100%; padding: 11px; background: var(--primary); color: #fff; border: none; border-radius: var(--radius-md); font-size: 14px; font-weight: 700; cursor: pointer; transition: var(--transition); margin-top: 4px; }
+    .apply-filter-btn:hover { background: var(--primary-dark); }
+    .clear-filter-btn { width: 100%; padding: 9px; background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border); border-radius: var(--radius-md); font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition); margin-top: 8px; }
+    .clear-filter-btn:hover { border-color: #ef4444; color: #ef4444; }
+
+    .search-main { background: var(--surface-alt); padding: 20px; }
+    .search-topbar { background: #fff; border-radius: var(--radius-lg); padding: 14px 18px; border: 1px solid var(--border); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .results-info { flex: 1; font-size: 14px; color: var(--text-secondary); min-width: 160px; }
+    .results-info strong { color: var(--text-primary); font-weight: 700; }
+    .search-inline { display: flex; align-items: center; gap: 8px; background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: var(--radius-full); padding: 7px 14px; flex: 1; max-width: 360px; }
+    .search-inline i { color: var(--text-muted); font-size: 13px; }
+    .search-inline input { border: none; background: transparent; font-size: 13px; flex: 1; color: var(--text-primary); }
+    .search-inline input::placeholder { color: var(--text-muted); }
+    .sort-wrap { display: flex; align-items: center; gap: 8px; }
+    .sort-label { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+    .sort-select { padding: 8px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-md); font-size: 13px; color: var(--text-secondary); cursor: pointer; background: #fff; appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+    .sort-select:focus { border-color: var(--primary); outline: none; }
+    .view-toggle { display: flex; border: 1.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .view-btn { padding: 7px 11px; background: #fff; border: none; cursor: pointer; color: var(--text-muted); font-size: 14px; transition: var(--transition); }
+    .view-btn.active { background: var(--primary); color: #fff; }
+
+    .active-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .active-filter-tag { display: flex; align-items: center; gap: 6px; background: var(--primary-bg); border: 1px solid #bbf7d0; color: var(--primary); padding: 4px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
+    .active-filter-tag button { background: none; border: none; color: var(--primary); cursor: pointer; font-size: 12px; padding: 0; line-height: 1; }
+    .filter-toggle-mobile { display: none; align-items: center; gap: 8px; padding: 10px 16px; background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-md); font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-secondary); margin-bottom: 12px; }
+    .filter-toggle-mobile i { color: var(--primary); }
+
+    .listing-grid-2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .listing-grid-2.list-view { grid-template-columns: 1fr; }
+    .listing-grid-2.list-view .listing-card { display: grid; grid-template-columns: 200px 1fr; }
+    .listing-grid-2.list-view .listing-img-wrap { aspect-ratio: unset; height: 160px; }
+    .listing-grid-2.list-view .listing-body { display: flex; flex-direction: column; justify-content: space-between; }
+
+    .load-more-wrap { text-align: center; padding: 32px 0 8px; }
+    .load-more-btn { padding: 13px 40px; border: 2px solid var(--primary); color: var(--primary); background: #fff; border-radius: var(--radius-full); font-size: 14px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+    .load-more-btn:hover { background: var(--primary); color: #fff; }
+
+    .filter-drawer { display: none; }
+    @media (max-width: 900px) {
+      .search-page { grid-template-columns: 1fr; }
+      .filter-sidebar { display: none; position: fixed; top: 0; left: 0; bottom: 0; z-index: 200; width: 300px; transform: translateX(-100%); transition: transform 0.3s ease; box-shadow: var(--shadow-xl); height: 100vh; }
+      .filter-sidebar.open { display: block; transform: translateX(0); }
+      .filter-toggle-mobile { display: flex; }
+      .listing-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .filter-drawer { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 199; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+      .filter-drawer.open { opacity: 1; pointer-events: all; }
+    }
+    @media (max-width: 480px) { .listing-grid-2 { grid-template-columns: 1fr 1fr; gap: 10px; } }
+  </style>
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <i class="fa fa-chevron-right"></i>
+    <span id="bc-cat">All Listings</span>
+  </div>
+
+  <div class="search-page">
+    <!-- FILTER SIDEBAR -->
+    <aside class="filter-sidebar" id="filterSidebar">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <h3 style="font-family:var(--font-display);font-size:16px;font-weight:800">Filters</h3>
+        <button class="clear-filter-btn" style="width:auto;padding:5px 12px;margin:0;font-size:12px" onclick="clearAllFilters()">Clear all</button>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-title">Category</div>
+        <div id="cat-filters"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-title">Condition</div>
+        <label class="filter-check"><input type="checkbox" value="Brand New" onchange="applyFilters()"><span class="filter-check-label">Brand New</span><span class="filter-check-count">54</span></label>
+        <label class="filter-check"><input type="checkbox" value="Used" onchange="applyFilters()"><span class="filter-check-label">Used</span><span class="filter-check-count">36</span></label>
+        <label class="filter-check"><input type="checkbox" value="Refurbished" onchange="applyFilters()"><span class="filter-check-label">Refurbished</span><span class="filter-check-count">12</span></label>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-title">Price Range</div>
+        <div class="price-row">
+          <div class="price-input-wrap"><span>₦</span><input type="number" id="priceMin" placeholder="Min" onchange="applyFilters()"></div>
+          <div class="price-input-wrap"><span>₦</span><input type="number" id="priceMax" placeholder="Max" onchange="applyFilters()"></div>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-title">State</div>
+        <select class="filter-state-select" id="stateFilter" onchange="applyFilters()">
+          <option value="">All States</option>
+          <option>Abia</option>
+          <option>Anambra</option>
+          <option>Ebonyi</option>
+          <option>Enugu</option>
+          <option>Imo</option>
+        </select>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-title">Seller</div>
+        <label class="filter-check"><input type="checkbox" onchange="applyFilters()"><span class="filter-check-label">Verified ID only</span></label>
+        <label class="filter-check"><input type="checkbox" onchange="applyFilters()"><span class="filter-check-label">With delivery</span></label>
+        <label class="filter-check"><input type="checkbox" onchange="applyFilters()"><span class="filter-check-label">Featured listings</span></label>
+      </div>
+
+      <button class="apply-filter-btn" onclick="applyFilters();closeFilterMobile()">Apply Filters</button>
+      <button class="clear-filter-btn" onclick="clearAllFilters()">Reset All</button>
+    </aside>
+
+    <!-- FILTER BACKDROP (mobile) -->
+    <div class="filter-drawer" id="filterDrawer" onclick="closeFilterMobile()"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="search-main">
+      <!-- Mobile filter toggle -->
+      <button class="filter-toggle-mobile" onclick="openFilterMobile()">
+        <i class="fa fa-sliders"></i> Filters
+        <span id="filter-count-badge" style="background:var(--primary);color:#fff;width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center">0</span>
+      </button>
+
+      <!-- Active filter tags -->
+      <div class="active-filters" id="active-filters"></div>
+
+      <!-- Top bar -->
+      <div class="search-topbar">
+        <div class="results-info"><strong id="results-count">0</strong> listings found <span id="results-query"></span></div>
+        <div class="search-inline">
+          <i class="fa fa-magnifying-glass"></i>
+          <input type="text" placeholder="Refine search…" id="inlineSearch" oninput="applyFilters()">
+        </div>
+        <div class="sort-wrap">
+          <span class="sort-label">Sort:</span>
+          <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+            <option value="newest">Newest first</option>
+            <option value="price_asc">Price: Low → High</option>
+            <option value="price_desc">Price: High → Low</option>
+            <option value="featured">Featured first</option>
+          </select>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid view"><i class="fa fa-grip"></i></button>
+          <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="List view"><i class="fa fa-list"></i></button>
+        </div>
+      </div>
+
+      <!-- Results grid -->
+      <div class="listing-grid-2" id="results-grid"></div>
+
+      <!-- Load more -->
+      <div class="load-more-wrap" id="load-more-wrap" style="display:none">
+        <button class="load-more-btn" onclick="loadMore()"><i class="fa fa-rotate-right"></i> Load more listings</button>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state" style="display:none">
+        <i class="fa fa-magnifying-glass"></i>
+        <h3>No listings found</h3>
+        <p>Try adjusting your filters or search terms to find what you're looking for.</p>
+        <button class="btn btn-primary" style="margin-top:16px" onclick="clearAllFilters()">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav-root"></div>
+  <div id="drawer-root"></div>
+
+  <script src="../js/locations.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    initSharedComponents({ loggedIn: false, relative: true });
+
+    const params = new URLSearchParams(location.search);
+    const qParam = params.get('q') || '';
+    const catParam = params.get('cat') || '';
+    const locParam = params.get('loc') || '';
+
+    let currentView = 'grid';
+    let visibleCount = 6;
+
+    // Set initial filter values from URL
+    if (qParam) { document.getElementById('inlineSearch').value = qParam; document.getElementById('results-query').textContent = `for "${qParam}"`; }
+    if (catParam) document.getElementById('bc-cat').textContent = catParam;
+    if (locParam) {
+      const stateEl = document.getElementById('stateFilter');
+      for (let opt of stateEl.options) { if (opt.value === locParam || locParam.includes(opt.value)) { stateEl.value = opt.value; break; } }
+    }
+
+    // Build category filters
+    const catFilters = document.getElementById('cat-filters');
+    catFilters.innerHTML = CATEGORIES.map(c => `
+      <label class="filter-check">
+        <input type="checkbox" value="${c.name}" ${c.name === catParam ? 'checked' : ''} onchange="applyFilters()">
+        <span class="filter-check-label">${c.name}</span>
+        <span class="filter-check-count">${c.count}</span>
+      </label>`).join('');
+
+    function getFilters() {
+      const cats = [...document.querySelectorAll('#cat-filters input:checked')].map(i => i.value);
+      const conds = [...document.querySelectorAll('.filter-section input[type=checkbox]:checked')].filter(i => ['Brand New','Used','Refurbished'].includes(i.value)).map(i => i.value);
+      const priceMin = parseFloat(document.getElementById('priceMin').value) || 0;
+      const priceMax = parseFloat(document.getElementById('priceMax').value) || Infinity;
+      const state = document.getElementById('stateFilter').value;
+      const q = document.getElementById('inlineSearch').value.toLowerCase().trim();
+      const sort = document.getElementById('sortSelect').value;
+      return { cats, conds, priceMin, priceMax, state, q, sort };
+    }
+
+    function applyFilters() {
+      const f = getFilters();
+      let results = [...LISTINGS];
+
+      if (f.cats.length) results = results.filter(l => f.cats.includes(l.category));
+      if (f.conds.length) results = results.filter(l => f.conds.includes(l.condition));
+      if (f.priceMin) results = results.filter(l => l.price >= f.priceMin);
+      if (f.priceMax < Infinity) results = results.filter(l => l.price <= f.priceMax);
+      if (f.state) results = results.filter(l => l.state === f.state);
+      if (f.q) results = results.filter(l => l.title.toLowerCase().includes(f.q) || l.category.toLowerCase().includes(f.q) || l.location.toLowerCase().includes(f.q));
+
+      if (f.sort === 'price_asc') results.sort((a,b) => a.price - b.price);
+      else if (f.sort === 'price_desc') results.sort((a,b) => b.price - a.price);
+      else if (f.sort === 'featured') results.sort((a,b) => b.featured - a.featured);
+
+      renderResults(results);
+      renderActiveTags(f);
+    }
+
+    function renderResults(results) {
+      const grid = document.getElementById('results-grid');
+      const empty = document.getElementById('empty-state');
+      const lm = document.getElementById('load-more-wrap');
+      document.getElementById('results-count').textContent = results.length;
+
+      if (!results.length) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        lm.style.display = 'none';
+        return;
+      }
+      empty.style.display = 'none';
+      const show = results.slice(0, visibleCount);
+      grid.innerHTML = show.map(renderCard).join('');
+      lm.style.display = results.length > visibleCount ? 'block' : 'none';
+      initScrollAnimations();
+    }
+
+    function renderActiveTags(f) {
+      const wrap = document.getElementById('active-filters');
+      const tags = [];
+      f.cats.forEach(c => tags.push({ label: c, clear: () => { document.querySelector(`#cat-filters input[value="${c}"]`).checked = false; applyFilters(); } }));
+      f.conds.forEach(c => tags.push({ label: c, clear: () => { document.querySelectorAll('.filter-section input').forEach(i => { if (i.value === c) i.checked = false; }); applyFilters(); } }));
+      if (f.state) tags.push({ label: f.state, clear: () => { document.getElementById('stateFilter').value = ''; applyFilters(); } });
+      if (f.q) tags.push({ label: `"${f.q}"`, clear: () => { document.getElementById('inlineSearch').value = ''; applyFilters(); } });
+
+      wrap.innerHTML = tags.map((t, i) => `
+        <div class="active-filter-tag">
+          ${t.label}
+          <button onclick="clearTag(${i})" title="Remove"><i class="fa fa-xmark"></i></button>
+        </div>`).join('');
+
+      const badge = document.getElementById('filter-count-badge');
+      badge.style.display = tags.length ? 'flex' : 'none';
+      badge.textContent = tags.length;
+
+      // Store for clearTag
+      window._filterTags = tags;
+    }
+
+    window.clearTag = function(i) { window._filterTags[i]?.clear(); };
+
+    function clearAllFilters() {
+      document.querySelectorAll('.filter-sidebar input[type=checkbox]').forEach(i => i.checked = false);
+      document.getElementById('priceMin').value = '';
+      document.getElementById('priceMax').value = '';
+      document.getElementById('stateFilter').value = '';
+      document.getElementById('inlineSearch').value = '';
+      visibleCount = 6;
+      applyFilters();
+    }
+
+    function loadMore() {
+      visibleCount += 6;
+      applyFilters();
+    }
+
+    function setView(v) {
+      currentView = v;
+      const grid = document.getElementById('results-grid');
+      grid.classList.toggle('list-view', v === 'list');
+      document.getElementById('gridViewBtn').classList.toggle('active', v === 'grid');
+      document.getElementById('listViewBtn').classList.toggle('active', v === 'list');
+    }
+
+    function openFilterMobile() {
+      document.getElementById('filterSidebar').classList.add('open');
+      document.getElementById('filterDrawer').classList.add('open');
+    }
+    function closeFilterMobile() {
+      document.getElementById('filterSidebar').classList.remove('open');
+      document.getElementById('filterDrawer').classList.remove('open');
+    }
+
+    // Initial render
+    applyFilters();
+  </script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

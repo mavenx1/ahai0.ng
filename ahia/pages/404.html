@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found – AHIA.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body { background: var(--surface-alt); min-height: 100vh; display: flex; flex-direction: column; }
+    .err-page { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
+    .err-num { font-family: var(--font-display); font-size: clamp(80px,15vw,160px); font-weight: 900; color: var(--primary); line-height: 1; letter-spacing: -4px; opacity: 0.15; position: relative; }
+    .err-num::after { content: '404'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--primary); opacity: 1; font-size: inherit; }
+    .err-icon { font-size: 64px; color: var(--primary); margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .err-title { font-family: var(--font-display); font-size: 28px; font-weight: 900; margin-bottom: 12px; }
+    .err-sub { font-size: 15px; color: var(--text-secondary); max-width: 420px; margin: 0 auto 32px; line-height: 1.7; }
+    .err-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+    .err-suggestions { background: #fff; border-radius: var(--radius-xl); border: 1px solid var(--border); padding: 24px 28px; max-width: 500px; width: 100%; text-align: left; }
+    .err-suggestions h3 { font-family: var(--font-display); font-size: 15px; font-weight: 800; margin-bottom: 14px; color: var(--text-secondary); }
+    .err-suggestion-link { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-light); cursor: pointer; transition: var(--transition); color: var(--text-primary); text-decoration: none; }
+    .err-suggestion-link:last-child { border-bottom: none; }
+    .err-suggestion-link:hover { color: var(--primary); transform: translateX(4px); }
+    .err-suggestion-link i { width: 32px; height: 32px; background: var(--primary-bg); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 14px; flex-shrink: 0; }
+    .err-suggestion-link span { font-size: 14px; font-weight: 500; }
+  </style>
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <div class="err-page">
+    <div class="err-icon"><i class="fa fa-map-location-dot"></i></div>
+    <div class="err-num">404</div>
+    <div class="err-title">Page Not Found</div>
+    <div class="err-sub">Looks like this listing or page has been removed, expired, or the link is incorrect. Let's get you back on track.</div>
+    <div class="err-actions">
+      <button class="btn btn-primary btn-lg" onclick="window.location='../index.html'"><i class="fa fa-house"></i> Go Home</button>
+      <button class="btn btn-outline btn-lg" onclick="history.back()"><i class="fa fa-arrow-left"></i> Go Back</button>
+    </div>
+    <div class="err-suggestions">
+      <h3>You might be looking for:</h3>
+      <a class="err-suggestion-link" href="../index.html"><i class="fa fa-house"></i><span>Homepage – Browse all listings</span></a>
+      <a class="err-suggestion-link" href="search.html"><i class="fa fa-magnifying-glass"></i><span>Search for a specific gadget</span></a>
+      <a class="err-suggestion-link" href="category.html"><i class="fa fa-grid-2"></i><span>Browse all categories</span></a>
+      <a class="err-suggestion-link" href="post-ad.html"><i class="fa fa-plus"></i><span>Post your own ad for free</span></a>
+      <a class="err-suggestion-link" href="dashboard.html"><i class="fa fa-gauge-high"></i><span>Your account dashboard</span></a>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+  <script src="../js/locations.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>initSharedComponents({ relative: true });</script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

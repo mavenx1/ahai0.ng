@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – AHIA.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .auth-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+    .auth-visual {
+      background: linear-gradient(145deg, #15803d 0%, #16a34a 40%, #22c55e 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 48px; position: relative; overflow: hidden;
+    }
+    .auth-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle cx='40' cy='40' r='30' stroke='white' stroke-opacity='0.05' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .auth-visual-content { position: relative; z-index: 1; text-align: center; }
+    .auth-logo { font-family: var(--font-display); font-size: 48px; font-weight: 900; color: #fff; letter-spacing: -2px; }
+    .auth-logo span { color: var(--accent); }
+    .auth-tagline { color: rgba(255,255,255,0.85); font-size: 18px; margin-top: 16px; }
+    .auth-bullets { margin-top: 40px; text-align: left; display: flex; flex-direction: column; gap: 16px; }
+    .auth-bullet { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.9); font-size: 15px; }
+    .auth-bullet i { width: 32px; height: 32px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .auth-form-side {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 48px; background: var(--surface-alt); overflow-y: auto;
+    }
+    .auth-card { background: #fff; border-radius: var(--radius-xl); padding: 40px; max-width: 400px; width: 100%; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+    .auth-title { font-family: var(--font-display); font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .auth-sub { color: var(--text-secondary); font-size: 14px; margin-bottom: 28px; }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 44px; }
+    .toggle-pw { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 15px; }
+    .forgot-link { float: right; color: var(--primary); font-size: 13px; font-weight: 600; }
+    @media (max-width: 768px) {
+      .auth-page { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+      .auth-form-side { padding: 24px 16px; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-logo">AHIA<span>.ng</span></div>
+      <div class="auth-tagline">Eastern Nigeria's Gadget Hub</div>
+      <div class="auth-bullets">
+        <div class="auth-bullet"><i class="fa fa-shield-halved"></i><span>Verified sellers & safe transactions</span></div>
+        <div class="auth-bullet"><i class="fa fa-bolt"></i><span>Post ads in under 2 minutes</span></div>
+        <div class="auth-bullet"><i class="fa fa-location-dot"></i><span>Local listings across 5 states</span></div>
+        <div class="auth-bullet"><i class="fa fa-comment-dots"></i><span>Direct chat with buyers & sellers</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-sub">Sign in to your AHIA account</div>
+
+      <div class="form-group">
+        <label class="form-label">Email or Phone</label>
+        <input class="form-control" type="text" placeholder="Enter email or phone number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password <a href="forgot-password.html" class="forgot-link">Forgot?</a></label>
+        <div class="password-wrap">
+          <input class="form-control" type="password" id="pwInput" placeholder="Enter your password">
+          <button class="toggle-pw" type="button" onclick="togglePassword('pwInput', this)"><i class="far fa-eye"></i></button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block btn-lg" onclick="handleLogin()">Sign In</button>
+
+      <div class="divider">or continue with</div>
+      <div class="social-login">
+        <button class="social-btn"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
+        <button class="social-btn"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</button>
+      </div>
+
+      <p style="text-align:center;margin-top:24px;font-size:14px;color:var(--text-secondary)">
+        Don't have an account? <a href="register.html" style="color:var(--primary);font-weight:600">Register free</a>
+      </p>
+    </div>
+  </div>
+</div>
+<script src="../js/locations.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  function togglePassword(id, btn) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    btn.innerHTML = inp.type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+  }
+  function handleLogin() {
+    showToast('Logged in successfully!', 'success');
+    setTimeout(() => window.location = 'dashboard.html', 1000);
+  }
+</script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

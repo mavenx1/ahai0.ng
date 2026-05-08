@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHIA.ng – Buy & Sell Gadgets in Eastern Nigeria</title>
+  <meta name="description" content="Eastern Nigeria's #1 gadget marketplace. Buy and sell phones, laptops, smartwatches and more in Abia, Anambra, Ebonyi, Enugu and Imo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <div id="nav-root"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Gadget Marketplace</h1>
+      <p>Buy and sell faster with trusted sellers near you.</p>
+      <div class="hero-search">
+        <div class="hero-search-location" id="heroLocationBtn">
+          <i class="fa fa-location-dot"></i>
+          <span id="heroLocationText">All Eastern Nigeria</span>
+          <i class="fa fa-chevron-down" style="font-size:10px;margin-left:4px"></i>
+        </div>
+        <input type="text" id="heroSearch" placeholder="I am looking for..." autocomplete="off">
+        <button class="hero-search-btn" onclick="doHeroSearch()">
+          <i class="fa fa-magnifying-glass"></i> Search
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION QUICK SELECT DROPDOWN -->
+  <div id="locationDropdown" style="display:none;position:absolute;z-index:150;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);padding:20px;min-width:300px;border:1px solid var(--border)">
+    <h4 style="font-size:14px;font-weight:700;margin-bottom:14px">Select Location</h4>
+    <div class="form-group"><div class="form-select-wrap"><select class="form-control" id="quickState"><option value="">All Eastern Nigeria</option></select></div></div>
+    <div class="form-group"><div class="form-select-wrap"><select class="form-control" id="quickTown" disabled><option value="">Select Town</option></select></div></div>
+    <button class="btn btn-primary btn-block" onclick="applyLocation()">Apply Location</button>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div id="sidebar-categories"></div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="cards-area">
+      <!-- FEATURE BANNERS -->
+      <div class="feature-banners">
+        <div class="feature-banner repair" onclick="window.location='pages/search.html?type=repair'">
+          <div class="fb-tag">Repair</div>
+          <div class="fb-label">Repair Centers</div>
+        </div>
+        <div class="feature-banner sell" onclick="window.location='pages/post-ad.html'">
+          <div class="fb-tag">Sell</div>
+          <div class="fb-label">How to sell</div>
+        </div>
+        <div class="feature-banner buy" onclick="window.location='pages/search.html'">
+          <div class="fb-tag" style="background:#7c3aed">Buy</div>
+          <div class="fb-label">How to buy</div>
+        </div>
+      </div>
+
+      <!-- FEATURED LISTINGS -->
+      <div class="section-header">
+        <h2 class="section-title">Featured Listings</h2>
+        <a href="pages/search.html" class="section-link">View all <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="listing-grid" id="featured-grid">
+        <!-- Skeletons while loading -->
+        <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-text med"></div><div class="skeleton skeleton-price"></div><div class="skeleton skeleton-text short"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-text med"></div><div class="skeleton skeleton-price"></div><div class="skeleton skeleton-text short"></div></div>
+        <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-text med"></div><div class="skeleton skeleton-price"></div><div class="skeleton skeleton-text short"></div></div>
+      </div>
+
+      <!-- DISCOVER MORE -->
+      <div class="discover-more">
+        <h3>Discover more</h3>
+        <div class="discover-tags" id="discover-tags"></div>
+      </div>
+
+      <!-- RECENT LISTINGS -->
+      <div class="section-header" style="margin-top:24px">
+        <h2 class="section-title">Recent Listings</h2>
+        <a href="pages/search.html" class="section-link">See all <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="listing-grid" id="recent-grid"></div>
+    </main>
+  </div>
+
+  <!-- STATS SECTION -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h2><span data-target="2400" data-suffix="+">0+</span></h2>
+        <p>Active Listings</p>
+      </div>
+      <div class="stat-item">
+        <h2><span data-target="1800" data-suffix="+">0+</span></h2>
+        <p>Verified Sellers</p>
+      </div>
+      <div class="stat-item">
+        <h2><span data-target="5" data-suffix=" States">0 States</span></h2>
+        <p>Eastern Nigeria Coverage</p>
+      </div>
+      <div class="stat-item">
+        <h2><span data-target="98" data-suffix="%">0%</span></h2>
+        <p>Satisfied Buyers</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <h2 class="section-headline fade-in">How AHIA Works</h2>
+      <p class="section-subline fade-in">Buy and sell gadgets safely in 3 simple steps</p>
+      <div class="how-grid">
+        <div class="how-card fade-in">
+          <div class="how-icon"><i class="fa fa-camera"></i></div>
+          <h3>Post Your Ad</h3>
+          <p>Take a photo, write a description, set your price and post your ad for free in under 2 minutes.</p>
+        </div>
+        <div class="how-card fade-in">
+          <div class="how-icon"><i class="fa fa-comment-dots"></i></div>
+          <h3>Chat with Buyers</h3>
+          <p>Receive messages from interested buyers. Negotiate price safely through our built-in chat.</p>
+        </div>
+        <div class="how-card fade-in">
+          <div class="how-icon"><i class="fa fa-handshake"></i></div>
+          <h3>Close the Deal</h3>
+          <p>Meet safely in a public place or arrange delivery. Complete your transaction with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div id="footer-root"></div>
+  <div id="mobile-nav-root"></div>
+  <div id="drawer-root"></div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/2340000000000" target="_blank" style="position:fixed;bottom:80px;right:20px;z-index:90;width:52px;height:52px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,0.5);transition:transform 0.2s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="js/locations.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    // Init
+    initSharedComponents({ loggedIn: false });
+
+    // Sidebar categories
+    const sidebar = document.getElementById('sidebar-categories');
+    if (sidebar) {
+      sidebar.innerHTML = CATEGORIES.map(c => `
+        <div class="sidebar-category" onclick="window.location='pages/search.html?cat=${encodeURIComponent(c.name)}'">
+          <div class="sidebar-category-icon"><i class="fa ${c.icon}"></i></div>
+          <div class="sidebar-category-info">
+            <h4>${c.name}</h4>
+            <span>${c.count} ads</span>
+          </div>
+          <i class="fa fa-chevron-right arrow"></i>
+        </div>`).join('');
+    }
+
+    // Render listings after short delay (simulate load)
+    setTimeout(() => {
+      const featured = document.getElementById('featured-grid');
+      if (featured) {
+        featured.innerHTML = LISTINGS.filter(l => l.featured).slice(0,6).map(renderCard).join('');
+        initScrollAnimations();
+      }
+      const recent = document.getElementById('recent-grid');
+      if (recent) {
+        recent.innerHTML = LISTINGS.slice(0,6).map(renderCard).join('');
+        initScrollAnimations();
+      }
+    }, 600);
+
+    // Discover tags
+    const tags = ["Smart Watches","Fitness Trackers","Laptops","iPhones","Samsung","Earphones","Tablets","Cameras","Gaming","Speakers"];
+    const tagsEl = document.getElementById('discover-tags');
+    if (tagsEl) tagsEl.innerHTML = tags.map(t => `<span class="discover-tag" onclick="window.location='pages/search.html?q=${encodeURIComponent(t)}'">${t}</span>`).join('');
+
+    // Location dropdown
+    document.getElementById('heroLocationBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const dd = document.getElementById('locationDropdown');
+      const rect = e.currentTarget.getBoundingClientRect();
+      dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+      dd.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+      dd.style.left = rect.left + 'px';
+      if (dd.style.display !== 'none') {
+        populateStateDropdown(document.getElementById('quickState'));
+        populateTownDropdown(document.getElementById('quickTown'), '', null);
+        document.getElementById('quickState').addEventListener('change', function() {
+          populateTownDropdown(document.getElementById('quickTown'), this.value, null);
+        });
+      }
+    });
+    document.addEventListener('click', () => { document.getElementById('locationDropdown').style.display = 'none'; });
+    document.getElementById('locationDropdown').addEventListener('click', e => e.stopPropagation());
+
+    function applyLocation() {
+      const state = document.getElementById('quickState').value;
+      const town = document.getElementById('quickTown').value;
+      document.getElementById('heroLocationText').textContent = town || state || 'All Eastern Nigeria';
+      document.getElementById('locationDropdown').style.display = 'none';
+    }
+
+    function doHeroSearch() {
+      const q = document.getElementById('heroSearch').value;
+      const loc = document.getElementById('heroLocationText').textContent;
+      let url = 'pages/search.html';
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      if (loc !== 'All Eastern Nigeria') params.set('loc', loc);
+      window.location = url + (params.toString() ? '?' + params.toString() : '');
+    }
+    document.getElementById('heroSearch').addEventListener('keydown', e => { if (e.key === 'Enter') doHeroSearch(); });
+  </script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>

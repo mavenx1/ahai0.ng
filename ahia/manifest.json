@@ -1,0 +1,16 @@
+{
+  "name": "AHIA.ng – Eastern Nigeria Gadget Marketplace",
+  "short_name": "AHIA",
+  "description": "Buy and sell gadgets in Eastern Nigeria. Abia, Anambra, Ebonyi, Enugu and Imo.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#16a34a",
+  "theme_color": "#16a34a",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "categories": ["shopping", "business"],
+  "lang": "en-NG"
+}

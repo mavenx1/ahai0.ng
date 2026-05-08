@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account – AHIA.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <i class="fa fa-chevron-right"></i>
+    <span>My Account</span>
+  </div>
+
+  <div class="dashboard-layout">
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar">
+      <div class="dash-nav-item active">
+        <div class="dash-nav-left">
+          <i class="fa fa-gauge-high"></i>
+          <span class="dash-nav-label">Dashboard</span>
+        </div>
+      </div>
+      <div class="dash-nav-item" onclick="window.location='my-listings.html'">
+        <div class="dash-nav-left">
+          <i class="fa fa-list"></i>
+          <span class="dash-nav-label">My Listings</span>
+        </div>
+        <i class="fa fa-chevron-right" style="font-size:12px;color:var(--text-muted)"></i>
+      </div>
+      <div class="dash-nav-item" onclick="window.location='messages.html'">
+        <div class="dash-nav-left">
+          <i class="fa fa-envelope"></i>
+          <span class="dash-nav-label">Messages</span>
+        </div>
+        <i class="fa fa-chevron-right" style="font-size:12px;color:var(--text-muted)"></i>
+      </div>
+      <div class="dash-nav-item" onclick="window.location='wishlist.html'">
+        <div class="dash-nav-left">
+          <i class="fa fa-heart"></i>
+          <span class="dash-nav-label">Saved Items</span>
+        </div>
+        <i class="fa fa-chevron-right" style="font-size:12px;color:var(--text-muted)"></i>
+      </div>
+      <div class="dash-nav-item" onclick="window.location='notifications.html'">
+        <div class="dash-nav-left">
+          <i class="fa fa-bell"></i>
+          <span class="dash-nav-label">Notifications</span>
+        </div>
+        <i class="fa fa-chevron-right" style="font-size:12px;color:var(--text-muted)"></i>
+      </div>
+      <div class="dash-nav-item" onclick="window.location='profile.html'">
+        <div class="dash-nav-left">
+          <i class="fa fa-user"></i>
+          <span class="dash-nav-label">My Profile</span>
+        </div>
+        <i class="fa fa-chevron-right" style="font-size:12px;color:var(--text-muted)"></i>
+      </div>
+      <div class="dash-nav-item" onclick="window.location='settings.html'">
+        <div class="dash-nav-left">
+          <i class="fa fa-gear"></i>
+          <span class="dash-nav-label">Settings</span>
+        </div>
+        <i class="fa fa-chevron-right" style="font-size:12px;color:var(--text-muted)"></i>
+      </div>
+      <div class="dash-nav-item" style="border-top:1px solid var(--border);margin-top:auto" onclick="window.location='../index.html'">
+        <div class="dash-nav-left">
+          <i class="fa fa-arrow-right-from-bracket" style="color:#ef4444"></i>
+          <span class="dash-nav-label" style="color:#ef4444">Sign Out</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dash-main">
+      <!-- OVERVIEW TOP ROW -->
+      <div class="dash-overview-grid">
+        <!-- Welcome Card -->
+        <div class="dash-card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+            <span style="background:var(--primary-bg);color:var(--primary);padding:4px 12px;border-radius:var(--radius-full);font-size:12px;font-weight:700;letter-spacing:0.05em">ACCOUNT OVERVIEW</span>
+          </div>
+          <h2 style="font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:8px">Welcome back, FRANKLIN</h2>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">Track your listings, wallet movement, trust status, and pending actions at a glance.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="window.location='post-ad.html'">Post New Ad's</button>
+            <button class="btn btn-outline btn-sm" onclick="window.location='my-listings.html'">View all your Ad's</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+            <span style="border:1px solid var(--border);padding:4px 12px;border-radius:var(--radius-full);font-size:12px;display:flex;align-items:center;gap:4px"><i class="fa fa-chart-line"></i> Trust Score 10</span>
+            <span style="border:1px solid var(--primary);color:var(--primary);padding:4px 12px;border-radius:var(--radius-full);font-size:12px;display:flex;align-items:center;gap:4px"><i class="fa fa-shield-halved"></i> Verified</span>
+            <span style="border:1px solid var(--border);padding:4px 12px;border-radius:var(--radius-full);font-size:12px;display:flex;align-items:center;gap:4px"><i class="fa fa-id-card"></i> None</span>
+          </div>
+        </div>
+        <!-- Wallet Mini Card -->
+        <div class="dash-card" style="display:flex;flex-direction:column;justify-content:center">
+          <p style="font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Wallet Balance</p>
+          <div style="font-family:var(--font-display);font-size:36px;font-weight:900;color:var(--text-primary);margin-bottom:4px">₦0.00</div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px">Available balance</p>
+          <hr style="border:none;border-top:1px solid var(--border);margin-bottom:16px">
+          <p style="font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Membership Type</p>
+          <div style="font-family:var(--font-display);font-size:24px;font-weight:800;">Free</div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px">Current plan</p>
+          <a href="#" style="color:var(--primary);font-size:13px;font-weight:700">Upgrade membership →</a>
+        </div>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="dash-stat-grid">
+        <div class="dash-stat-card">
+          <div class="stat-num" data-target="0">0</div>
+          <div class="stat-label">Active Listings</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="stat-num" data-target="0">0</div>
+          <div class="stat-label">Total Views</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="stat-num" data-target="0">0</div>
+          <div class="stat-label">Messages</div>
+        </div>
+      </div>
+
+      <!-- TRUST + WALLET ROW -->
+      <div class="dash-overview-grid" style="margin-bottom:20px">
+        <!-- Trust Score -->
+        <div class="dash-card" style="text-align:center">
+          <div class="trust-donut">
+            <svg viewBox="0 0 120 120" width="120" height="120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--primary)" stroke-width="10" stroke-dasharray="31.4 282.6" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-center">
+              <div class="donut-num">10</div>
+              <div class="donut-label">TRUST SCORE</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:16px;color:var(--text-muted);font-size:13px"><i class="fa fa-shield-halved"></i> Newbie</div>
+          <div class="verify-badges">
+            <div class="verify-badge verified"><i class="fa fa-mobile-screen"></i><span>Phone</span><span style="color:var(--primary);font-size:10px;font-weight:600">Verified</span></div>
+            <div class="verify-badge pending"><i class="fa fa-id-card"></i><span>Identity</span><span style="color:var(--text-muted);font-size:10px">Pending</span></div>
+            <div class="verify-badge verified"><i class="fa fa-circle-check"></i><span>Status</span><span style="color:var(--primary);font-size:10px;font-weight:600">Verified</span></div>
+          </div>
+        </div>
+        <!-- Wallet Detail -->
+        <div class="dash-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+            <div style="width:40px;height:40px;background:var(--primary-bg);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center"><i class="fa fa-wallet" style="color:var(--primary);font-size:18px"></i></div>
+            <div>
+              <h4 style="font-weight:700;font-size:14px">WALLET BALANCE</h4>
+              <p style="font-size:12px;color:var(--text-muted)">Available Funds</p>
+            </div>
+          </div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:900;margin-bottom:16px">₦0.00</div>
+          <div class="wallet-amounts">
+            <div class="wallet-amount"><strong>--</strong>Withdrawable</div>
+            <div class="wallet-amount"><strong>--</strong>Pending</div>
+            <div class="wallet-amount"><strong>--</strong>Held</div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <button class="btn btn-primary btn-sm" style="flex:1"><i class="fa fa-plus"></i> Top Up</button>
+            <button class="btn btn-outline btn-sm" style="flex:1"><i class="fa fa-arrow-down"></i> Withdraw</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION CENTER + QUICK ACTIONS -->
+      <div class="dash-overview-grid">
+        <!-- Action Center -->
+        <div class="dash-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div>
+              <h3 style="font-family:var(--font-display);font-weight:800;font-size:16px">Action Center</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:2px">Resolve these to boost trust, ranking, and visibility.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="background:var(--accent);color:#fff;padding:2px 10px;border-radius:var(--radius-full);font-size:11px;font-weight:700">PRIORITY</span>
+              <span style="width:24px;height:24px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">5</span>
+            </div>
+          </div>
+          <div class="action-center-item" onclick="window.location='settings.html'">
+            <div class="action-icon-wrap" style="background:#fef3c7"><i class="fa fa-id-card" style="color:var(--accent)"></i></div>
+            <div class="action-info">
+              <h4>Verify your identity</h4>
+              <p>Boost trust and unlock premium deals.</p>
+            </div>
+            <i class="fa fa-chevron-right" style="color:var(--text-muted)"></i>
+          </div>
+          <div class="action-center-item">
+            <div class="action-icon-wrap"><i class="fa fa-bell"></i></div>
+            <div class="action-info">
+              <h4>New device login</h4>
+              <p>A new device just logged into your account. If this was not you, secur...</p>
+            </div>
+            <i class="fa fa-chevron-right" style="color:var(--text-muted)"></i>
+          </div>
+          <div class="action-center-item">
+            <div class="action-icon-wrap"><i class="fa fa-bell"></i></div>
+            <div class="action-info">
+              <h4>New login</h4>
+              <p>Your account was logged in successfully....</p>
+            </div>
+            <i class="fa fa-chevron-right" style="color:var(--text-muted)"></i>
+          </div>
+          <div class="action-center-item">
+            <div class="action-icon-wrap" style="background:#dcfce7"><i class="fa fa-bell" style="color:var(--primary)"></i></div>
+            <div class="action-info">
+              <h4>Phone verification approved</h4>
+              <p>Your phone number has been verified successfully....</p>
+            </div>
+            <i class="fa fa-chevron-right" style="color:var(--text-muted)"></i>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dash-card">
+          <h3 style="font-family:var(--font-display);font-weight:800;font-size:16px;margin-bottom:4px">Quick Actions</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px">Jump into your most used tools.</p>
+          <div class="quick-actions-grid">
+            <div class="quick-action-btn primary-action" onclick="window.location='post-ad.html'">
+              <div class="quick-action-icon"><i class="fa fa-plus"></i></div>
+              <div class="quick-action-info"><h4>Post Listing</h4><p>Sell faster today</p></div>
+            </div>
+            <div class="quick-action-btn" onclick="showToast('Withdraw coming soon','info')">
+              <div class="quick-action-icon"><i class="fa fa-money-bill-wave"></i></div>
+              <div class="quick-action-info"><h4>Withdraw Funds</h4><p>Instant payouts</p></div>
+            </div>
+            <div class="quick-action-btn" onclick="showToast('Referral link copied!','success')">
+              <div class="quick-action-icon"><i class="fa fa-users"></i></div>
+              <div class="quick-action-info"><h4>Refer a Friend</h4><p>Earn bonuses</p></div>
+            </div>
+            <div class="quick-action-btn" onclick="showToast('Boost listing feature coming soon','info')">
+              <div class="quick-action-icon"><i class="fa fa-rocket"></i></div>
+              <div class="quick-action-info"><h4>Boost Listing</h4><p>Reach more buyers</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav-root"></div>
+  <div id="drawer-root"></div>
+
+  <script src="../js/locations.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    initSharedComponents({ loggedIn: true, username: 'FRANKLIN', activeNav: 'account', relative: true });
+  </script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

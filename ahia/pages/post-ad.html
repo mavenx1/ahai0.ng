@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Free Ad – AHIA.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .step-indicator { display:flex; align-items:center; gap:0; margin-bottom:32px; }
+    .step { display:flex; align-items:center; gap:8px; flex:1; }
+    .step-num { width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0; }
+    .step.active .step-num { background:var(--primary);color:#fff; }
+    .step.done .step-num { background:var(--primary);color:#fff; }
+    .step.inactive .step-num { background:var(--border);color:var(--text-muted); }
+    .step-label { font-size:12px;font-weight:600; }
+    .step.active .step-label { color:var(--primary); }
+    .step.inactive .step-label { color:var(--text-muted); }
+    .step-line { flex:1;height:2px;background:var(--border);margin:0 4px; }
+    .step-line.done { background:var(--primary); }
+    .category-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px; }
+    .cat-option { border:2px solid var(--border);border-radius:var(--radius-lg);padding:16px 10px;text-align:center;cursor:pointer;transition:var(--transition); }
+    .cat-option:hover, .cat-option.selected { border-color:var(--primary);background:var(--primary-bg); }
+    .cat-option i { font-size:24px;color:var(--primary);margin-bottom:6px; }
+    .cat-option span { display:block;font-size:12px;font-weight:600;color:var(--text-secondary); }
+    .cat-option.selected span { color:var(--primary); }
+    .price-input-wrap { position:relative; }
+    .price-input-wrap::before { content:'₦';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--text-secondary); }
+    .price-input-wrap input { padding-left:28px; }
+    .condition-options { display:flex;gap:10px; }
+    .condition-opt { flex:1;border:2px solid var(--border);border-radius:var(--radius-md);padding:12px;text-align:center;cursor:pointer;transition:var(--transition);font-size:14px;font-weight:600;color:var(--text-secondary); }
+    .condition-opt:hover,.condition-opt.selected { border-color:var(--primary);background:var(--primary-bg);color:var(--primary); }
+    .form-section { margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border-light); }
+    .form-section:last-child { border-bottom:none; }
+    .form-section-title { font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px; }
+    .form-section-title i { color:var(--primary); }
+    @media(max-width:600px){ .category-grid{grid-template-columns:repeat(3,1fr)} .location-cascade{grid-template-columns:1fr} }
+  </style>
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <i class="fa fa-chevron-right"></i>
+    <span>Post Free Ad</span>
+  </div>
+
+  <div class="post-ad-page">
+    <!-- Step indicator -->
+    <div class="step-indicator">
+      <div class="step active" id="step1-ind">
+        <div class="step-num">1</div>
+        <div class="step-label">Details</div>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step inactive" id="step2-ind">
+        <div class="step-num">2</div>
+        <div class="step-label">Photos</div>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step inactive" id="step3-ind">
+        <div class="step-num">3</div>
+        <div class="step-label">Location</div>
+      </div>
+      <div class="step-line" id="line3"></div>
+      <div class="step inactive" id="step4-ind">
+        <div class="step-num">4</div>
+        <div class="step-label">Review</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Ad Details -->
+    <div class="post-ad-card" id="formStep1">
+      <h2 class="post-ad-title"><i class="fa fa-plus-circle" style="color:var(--primary)"></i> Post Your Ad</h2>
+
+      <div class="form-section">
+        <div class="form-section-title"><i class="fa fa-grid-2"></i> Choose Category</div>
+        <div class="category-grid" id="categoryGrid"></div>
+        <div class="form-select-wrap" style="margin-top:10px">
+          <select class="form-control" id="subcatSelect"><option value="">Select subcategory</option></select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><i class="fa fa-pen"></i> Ad Title & Description</div>
+        <div class="form-group">
+          <label class="form-label">Ad Title <span style="color:#ef4444">*</span></label>
+          <input class="form-control" type="text" id="adTitle" placeholder="e.g. iPhone 14 Pro Max 256GB Space Black" maxlength="100">
+          <small style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block"><span id="titleCount">0</span>/100 characters</small>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description <span style="color:#ef4444">*</span></label>
+          <textarea class="form-control" id="adDesc" rows="5" placeholder="Describe your item in detail – condition, specs, included accessories, reason for selling..." style="resize:vertical" maxlength="2000"></textarea>
+          <small style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block"><span id="descCount">0</span>/2000 characters</small>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title"><i class="fa fa-tag"></i> Pricing & Condition</div>
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group">
+            <label class="form-label">Price (₦) <span style="color:#ef4444">*</span></label>
+            <div class="price-input-wrap">
+              <input class="form-control" type="number" id="adPrice" placeholder="0.00" min="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Negotiable?</label>
+            <div style="display:flex;gap:10px;padding-top:4px">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px">
+                <input type="radio" name="negotiable" value="yes" style="accent-color:var(--primary)"> Yes
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px">
+                <input type="radio" name="negotiable" value="no" checked style="accent-color:var(--primary)"> No
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Condition <span style="color:#ef4444">*</span></label>
+          <div class="condition-options">
+            <div class="condition-opt selected" onclick="selectCondition(this,'Brand New')">Brand New</div>
+            <div class="condition-opt" onclick="selectCondition(this,'Like New')">Like New</div>
+            <div class="condition-opt" onclick="selectCondition(this,'Used')">Used</div>
+            <div class="condition-opt" onclick="selectCondition(this,'For Parts')">For Parts</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
+            <input type="checkbox" style="accent-color:var(--primary);width:16px;height:16px">
+            <span>Delivery available</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-lg btn-block" onclick="goToStep(2)">
+        Continue to Photos <i class="fa fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- STEP 2: Photos -->
+    <div class="post-ad-card" id="formStep2" style="display:none">
+      <h2 class="post-ad-title"><i class="fa fa-camera" style="color:var(--primary)"></i> Upload Photos</h2>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">Add up to 8 clear photos. First photo will be your main listing image.</p>
+
+      <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+        <i class="fa fa-cloud-arrow-up"></i>
+        <p>Drag & drop photos or <span>click to browse</span></p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px">PNG, JPG, WEBP up to 5MB each</p>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" multiple style="display:none" onchange="previewImages(this)">
+      <div class="image-previews" id="imagePreviews"></div>
+
+      <div style="display:flex;gap:12px;margin-top:24px">
+        <button class="btn btn-outline" onclick="goToStep(1)"><i class="fa fa-arrow-left"></i> Back</button>
+        <button class="btn btn-primary btn-block" onclick="goToStep(3)">Continue to Location <i class="fa fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Location -->
+    <div class="post-ad-card" id="formStep3" style="display:none">
+      <h2 class="post-ad-title"><i class="fa fa-location-dot" style="color:var(--primary)"></i> Set Location</h2>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px">
+        <i class="fa fa-circle-info" style="color:var(--accent)"></i>
+        &nbsp;Posting is currently restricted to <strong>Eastern Nigeria only</strong>: Abia, Anambra, Ebonyi, Enugu, Imo.
+      </p>
+
+      <div class="location-cascade" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="form-group">
+          <label class="form-label">State <span style="color:#ef4444">*</span></label>
+          <div class="form-select-wrap">
+            <select class="form-control" id="adState">
+              <option value="">Select State</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Town <span style="color:#ef4444">*</span></label>
+          <div class="form-select-wrap">
+            <select class="form-control" id="adTown" disabled>
+              <option value="">Select Town</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Local Govt. Area</label>
+          <div class="form-select-wrap">
+            <select class="form-control" id="adLGA" disabled>
+              <option value="">Select LGA</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:8px">
+        <label class="form-label">Specific Address (optional)</label>
+        <input class="form-control" type="text" id="adAddress" placeholder="e.g. Onitsha Main Market, Shop 24">
+      </div>
+
+      <div style="background:var(--primary-bg);border:1px solid #bbf7d0;border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start">
+        <i class="fa fa-shield-halved" style="color:var(--primary);margin-top:2px"></i>
+        <div>
+          <strong style="font-size:13px;color:var(--primary)">Safety tip</strong>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:2px">Never share your home address publicly. Meet buyers in safe, public places.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px">
+        <button class="btn btn-outline" onclick="goToStep(2)"><i class="fa fa-arrow-left"></i> Back</button>
+        <button class="btn btn-primary btn-block" onclick="goToStep(4)">Preview Ad <i class="fa fa-eye"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Review & Submit -->
+    <div class="post-ad-card" id="formStep4" style="display:none">
+      <h2 class="post-ad-title"><i class="fa fa-eye" style="color:var(--primary)"></i> Review Your Ad</h2>
+
+      <div style="background:var(--surface-alt);border-radius:var(--radius-lg);padding:20px;border:1px solid var(--border);margin-bottom:20px" id="adPreview">
+        <!-- Populated by JS -->
+      </div>
+
+      <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:20px;display:flex;gap:10px">
+        <i class="fa fa-circle-info" style="color:var(--accent);margin-top:2px"></i>
+        <p style="font-size:13px;color:#92400e">Your ad will be reviewed and published within <strong>15 minutes</strong>. Premium boost available after posting.</p>
+      </div>
+
+      <div style="display:flex;gap:12px">
+        <button class="btn btn-outline" onclick="goToStep(3)"><i class="fa fa-arrow-left"></i> Edit</button>
+        <button class="btn btn-accent btn-block btn-lg" onclick="submitAd()">
+          <i class="fa fa-paper-plane"></i> Publish Ad Free
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav-root"></div>
+  <div id="drawer-root"></div>
+
+  <script src="../js/locations.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    initSharedComponents({ loggedIn: true, username: 'FRANKLIN', activeNav: 'home', relative: true });
+
+    // Categories
+    const catGrid = document.getElementById('categoryGrid');
+    catGrid.innerHTML = CATEGORIES.map(c => `
+      <div class="cat-option" onclick="selectCat(this,'${c.name}')">
+        <i class="fa ${c.icon}"></i>
+        <span>${c.name}</span>
+      </div>`).join('');
+
+    function selectCat(el, name) {
+      document.querySelectorAll('.cat-option').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function selectCondition(el, val) {
+      document.querySelectorAll('.condition-opt').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    // Character counters
+    document.getElementById('adTitle').addEventListener('input', function() {
+      document.getElementById('titleCount').textContent = this.value.length;
+    });
+    document.getElementById('adDesc').addEventListener('input', function() {
+      document.getElementById('descCount').textContent = this.value.length;
+    });
+
+    // Location cascade
+    initLocationCascade('adState', 'adTown', 'adLGA');
+
+    // Image preview
+    let selectedFiles = [];
+    function previewImages(input) {
+      const container = document.getElementById('imagePreviews');
+      Array.from(input.files).slice(0, 8 - selectedFiles.length).forEach(file => {
+        selectedFiles.push(file);
+        const reader = new FileReader();
+        reader.onload = e => {
+          const div = document.createElement('div');
+          div.className = 'img-preview';
+          div.innerHTML = `<img src="${e.target.result}"><div class="remove" onclick="this.parentElement.remove()"><i class="fa fa-xmark"></i></div>`;
+          container.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Drag and drop
+    const uploadArea = document.getElementById('uploadArea');
+    uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.style.borderColor = 'var(--primary)'; uploadArea.style.background = 'var(--primary-bg)'; });
+    uploadArea.addEventListener('dragleave', () => { uploadArea.style.borderColor = ''; uploadArea.style.background = ''; });
+    uploadArea.addEventListener('drop', e => { e.preventDefault(); uploadArea.style.borderColor = ''; const dt = e.dataTransfer; const fakeInput = { files: dt.files }; previewImages(fakeInput); });
+
+    // Step navigation
+    let currentStep = 1;
+    function goToStep(n) {
+      document.getElementById(`formStep${currentStep}`).style.display = 'none';
+      document.getElementById(`formStep${n}`).style.display = 'block';
+      // Update step indicators
+      [1,2,3,4].forEach(i => {
+        const el = document.getElementById(`step${i}-ind`);
+        if (i < n) { el.className = 'step done'; }
+        else if (i === n) { el.className = 'step active'; }
+        else { el.className = 'step inactive'; }
+        if (i < 4) {
+          const line = document.getElementById(`line${i}`);
+          line.className = i < n ? 'step-line done' : 'step-line';
+        }
+      });
+      if (n === 4) buildPreview();
+      currentStep = n;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildPreview() {
+      const title = document.getElementById('adTitle').value || 'Untitled Ad';
+      const price = document.getElementById('adPrice').value || '0';
+      const desc = document.getElementById('adDesc').value || 'No description provided.';
+      const state = document.getElementById('adState').value || 'Not set';
+      const town = document.getElementById('adTown').value || '';
+      const cond = document.querySelector('.condition-opt.selected')?.textContent || 'Brand New';
+      const previews = document.querySelectorAll('#imagePreviews img');
+      const imgSrc = previews.length ? previews[0].src : 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80';
+
+      document.getElementById('adPreview').innerHTML = `
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:start">
+          <img src="${imgSrc}" style="width:160px;height:120px;object-fit:cover;border-radius:var(--radius-md)">
+          <div>
+            <h3 style="font-family:var(--font-display);font-weight:800;font-size:17px;margin-bottom:6px">${title}</h3>
+            <div style="font-size:22px;font-weight:900;color:var(--primary);font-family:var(--font-display);margin-bottom:8px">₦${Number(price).toLocaleString()}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <span style="background:var(--primary-bg);border:1px solid #bbf7d0;padding:2px 10px;border-radius:var(--radius-full);font-size:11px;color:var(--primary);font-weight:600">${cond}</span>
+              <span style="background:var(--surface-alt);border:1px solid var(--border);padding:2px 10px;border-radius:var(--radius-full);font-size:11px;color:var(--text-secondary)"><i class="fa fa-location-dot" style="color:var(--primary)"></i> ${town} ${state}</span>
+            </div>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.6">${desc.slice(0,150)}${desc.length>150?'...':''}</p>
+          </div>
+        </div>`;
+    }
+
+    function submitAd() {
+      showToast('Ad published successfully! 🎉', 'success');
+      setTimeout(() => window.location = 'my-listings.html', 1500);
+    }
+  </script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Listings – AHIA.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body { background: var(--surface-alt); }
+    .my-listings-page { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+    .page-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .page-top h1 { font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+
+    .listings-stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .lst-stat { background: #fff; border-radius: var(--radius-lg); padding: 18px 20px; border: 1px solid var(--border); display: flex; align-items: center; gap: 14px; }
+    .lst-stat-icon { width: 42px; height: 42px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .lst-stat-icon i { font-size: 18px; }
+    .lst-stat-num { font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1; }
+    .lst-stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .listings-toolbar { background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 14px 18px; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .lst-search { display: flex; align-items: center; gap: 8px; background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: var(--radius-full); padding: 8px 14px; flex: 1; min-width: 200px; }
+    .lst-search i { color: var(--text-muted); font-size: 13px; }
+    .lst-search input { border: none; background: transparent; font-size: 13px; flex: 1; color: var(--text-primary); }
+    .lst-filter-select { padding: 9px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-md); font-size: 13px; color: var(--text-secondary); background: #fff; cursor: pointer; appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+
+    .listing-row { background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 16px; display: grid; grid-template-columns: 90px 1fr auto; gap: 16px; align-items: center; margin-bottom: 10px; transition: var(--transition); }
+    .listing-row:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .listing-row-img { width: 90px; height: 72px; border-radius: var(--radius-md); overflow: hidden; flex-shrink: 0; }
+    .listing-row-img img { width: 100%; height: 100%; object-fit: cover; }
+    .listing-row-info { min-width: 0; }
+    .listing-row-title { font-weight: 700; font-size: 15px; color: var(--text-primary); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .listing-row-price { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--primary-dark); }
+    .listing-row-meta { display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+    .listing-row-meta span { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .listing-row-meta i { font-size: 11px; }
+    .status-badge { padding: 3px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; }
+    .status-badge.active { background: #dcfce7; color: #15803d; }
+    .status-badge.pending { background: #fef9c3; color: #a16207; }
+    .status-badge.expired { background: #f1f5f9; color: #64748b; }
+    .status-badge.sold { background: #ede9fe; color: #6d28d9; }
+
+    .listing-row-actions { display: flex; flex-direction: column; gap: 7px; align-items: flex-end; flex-shrink: 0; }
+    .row-action-btn { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius-md); font-size: 12px; font-weight: 600; cursor: pointer; transition: var(--transition); border: none; white-space: nowrap; }
+    .row-action-btn.edit { background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); }
+    .row-action-btn.edit:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+    .row-action-btn.boost { background: var(--accent); color: #fff; }
+    .row-action-btn.boost:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .row-action-btn.delete { background: #fff; color: #ef4444; border: 1px solid #fecaca; }
+    .row-action-btn.delete:hover { background: #fee2e2; }
+
+    .empty-listings { text-align: center; padding: 64px 24px; background: #fff; border-radius: var(--radius-xl); border: 1px solid var(--border); }
+    .empty-listings i { font-size: 52px; color: var(--text-muted); opacity: 0.25; margin-bottom: 16px; }
+    .empty-listings h3 { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; }
+    .empty-listings p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+
+    @media (max-width: 640px) {
+      .listings-stat-row { grid-template-columns: 1fr 1fr; }
+      .listing-row { grid-template-columns: 70px 1fr; }
+      .listing-row-actions { display: none; }
+    }
+  </style>
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <i class="fa fa-chevron-right"></i>
+    <a href="dashboard.html">Account</a>
+    <i class="fa fa-chevron-right"></i>
+    <span>My Listings</span>
+  </div>
+
+  <div class="my-listings-page">
+    <div class="page-top">
+      <h1>My Listings</h1>
+      <button class="btn btn-primary" onclick="window.location='post-ad.html'"><i class="fa fa-plus"></i> Post New Ad</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="listings-stat-row">
+      <div class="lst-stat">
+        <div class="lst-stat-icon" style="background:#dcfce7"><i class="fa fa-list" style="color:var(--primary)"></i></div>
+        <div><div class="lst-stat-num" data-target="3">0</div><div class="lst-stat-label">Total Ads</div></div>
+      </div>
+      <div class="lst-stat">
+        <div class="lst-stat-icon" style="background:#dbeafe"><i class="fa fa-eye" style="color:#2563eb"></i></div>
+        <div><div class="lst-stat-num" data-target="248">0</div><div class="lst-stat-label">Total Views</div></div>
+      </div>
+      <div class="lst-stat">
+        <div class="lst-stat-icon" style="background:#fef9c3"><i class="fa fa-comment-dots" style="color:#d97706"></i></div>
+        <div><div class="lst-stat-num" data-target="14">0</div><div class="lst-stat-label">Messages</div></div>
+      </div>
+      <div class="lst-stat">
+        <div class="lst-stat-icon" style="background:#ede9fe"><i class="fa fa-heart" style="color:#7c3aed"></i></div>
+        <div><div class="lst-stat-num" data-target="32">0</div><div class="lst-stat-label">Saved by buyers</div></div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="listings-toolbar">
+      <div class="lst-search">
+        <i class="fa fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search your listings…" id="lstSearch" oninput="filterListings(this.value)">
+      </div>
+      <select class="lst-filter-select" id="statusFilter" onchange="filterListings()">
+        <option value="">All Status</option>
+        <option value="active">Active</option>
+        <option value="pending">Pending</option>
+        <option value="expired">Expired</option>
+        <option value="sold">Sold</option>
+      </select>
+      <select class="lst-filter-select" onchange="filterListings()">
+        <option>Newest first</option>
+        <option>Oldest first</option>
+        <option>Most views</option>
+        <option>Price: Low–High</option>
+        <option>Price: High–Low</option>
+      </select>
+    </div>
+
+    <!-- Listings -->
+    <div id="listings-container"></div>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal" style="max-width:360px;text-align:center">
+      <div style="width:60px;height:60px;background:#fee2e2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+        <i class="fa fa-trash" style="font-size:24px;color:#ef4444"></i>
+      </div>
+      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:800;margin-bottom:8px">Delete Listing?</h3>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px">This action cannot be undone. The listing will be permanently removed.</p>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-outline" style="flex:1" onclick="document.getElementById('deleteModal').classList.remove('open')">Cancel</button>
+        <button class="btn" style="flex:1;background:#ef4444;color:#fff" onclick="confirmDelete()">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav-root"></div>
+  <div id="drawer-root"></div>
+
+  <script src="../js/locations.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    initSharedComponents({ loggedIn: true, username: 'FRANKLIN', activeNav: 'account', relative: true });
+
+    const MY_LISTINGS = [
+      { ...LISTINGS[0], status: 'active', views: 142, messages: 8, saved: 18 },
+      { ...LISTINGS[4], status: 'active', views: 67, messages: 4, saved: 9 },
+      { ...LISTINGS[6], status: 'pending', views: 39, messages: 2, saved: 5 },
+    ];
+
+    let deleteId = null;
+
+    function renderListings(items) {
+      const container = document.getElementById('listings-container');
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="empty-listings">
+            <i class="fa fa-box-open"></i>
+            <h3>No listings yet</h3>
+            <p>Post your first ad and start selling to buyers across Eastern Nigeria.</p>
+            <button class="btn btn-primary" onclick="window.location='post-ad.html'"><i class="fa fa-plus"></i> Post Free Ad</button>
+          </div>`;
+        return;
+      }
+      container.innerHTML = items.map(l => `
+        <div class="listing-row fade-in" id="row-${l.id}">
+          <div class="listing-row-img">
+            <img src="${l.img}" alt="${l.title}" onclick="window.location='product.html?id=${l.id}'" style="cursor:pointer">
+          </div>
+          <div class="listing-row-info">
+            <div class="listing-row-title">${l.title}</div>
+            <div class="listing-row-price">${formatPrice(l.price)} ${l.negotiable ? '<span style="font-size:11px;font-weight:500;color:var(--text-muted)">Negotiable</span>' : ''}</div>
+            <div class="listing-row-meta">
+              <span class="status-badge ${l.status}">${l.status.charAt(0).toUpperCase() + l.status.slice(1)}</span>
+              <span><i class="fa fa-eye"></i> ${l.views} views</span>
+              <span><i class="fa fa-comment-dots"></i> ${l.messages} messages</span>
+              <span><i class="fa fa-heart"></i> ${l.saved} saved</span>
+              <span><i class="fa fa-location-dot"></i> ${l.location}, ${l.state}</span>
+              <span><i class="fa fa-clock"></i> ${l.posted}</span>
+            </div>
+          </div>
+          <div class="listing-row-actions">
+            <button class="row-action-btn edit" onclick="window.location='post-ad.html?edit=${l.id}'"><i class="fa fa-pen"></i> Edit</button>
+            <button class="row-action-btn boost" onclick="showToast('Boost feature coming soon','info')"><i class="fa fa-rocket"></i> Boost</button>
+            <button class="row-action-btn delete" onclick="openDelete(${l.id})"><i class="fa fa-trash"></i> Delete</button>
+          </div>
+        </div>`).join('');
+      initScrollAnimations();
+      initCountUps();
+    }
+
+    function filterListings(q) {
+      const search = (q || document.getElementById('lstSearch').value || '').toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      let items = MY_LISTINGS;
+      if (search) items = items.filter(l => l.title.toLowerCase().includes(search));
+      if (status) items = items.filter(l => l.status === status);
+      renderListings(items);
+    }
+
+    function openDelete(id) {
+      deleteId = id;
+      document.getElementById('deleteModal').classList.add('open');
+    }
+    function confirmDelete() {
+      const el = document.getElementById('row-' + deleteId);
+      if (el) { el.style.opacity = '0'; el.style.transform = 'scale(0.95)'; setTimeout(() => el.remove(), 300); }
+      document.getElementById('deleteModal').classList.remove('open');
+      showToast('Listing deleted', 'success');
+    }
+
+    renderListings(MY_LISTINGS);
+  </script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

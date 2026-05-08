@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Items – AHIA.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body { background: var(--surface-alt); }
+    .wishlist-page { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+    .page-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .page-top h1 { font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+    .wishlist-meta { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    .wishlist-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .wish-card { background: #fff; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: var(--transition-slow); cursor: pointer; position: relative; }
+    .wish-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary-light); }
+    .wish-img { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--surface-alt); }
+    .wish-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .wish-card:hover .wish-img img { transform: scale(1.05); }
+    .wish-remove { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: rgba(255,255,255,0.95); border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; color: #ef4444; transition: var(--transition); box-shadow: var(--shadow-sm); z-index: 2; }
+    .wish-remove:hover { background: #fee2e2; transform: scale(1.1); }
+    .wish-body { padding: 12px 14px 14px; }
+    .wish-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+    .wish-price { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; }
+    .wish-location { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .wish-location i { color: var(--primary); }
+    .wish-actions { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-light); }
+    .wish-btn { flex: 1; padding: 8px 6px; border-radius: var(--radius-md); font-size: 12px; font-weight: 600; cursor: pointer; transition: var(--transition); text-align: center; border: none; }
+    .wish-btn.chat { background: var(--primary); color: #fff; }
+    .wish-btn.chat:hover { background: var(--primary-dark); }
+    .wish-btn.view { background: var(--surface-alt); color: var(--text-secondary); border: 1px solid var(--border); }
+    .wish-btn.view:hover { border-color: var(--primary); color: var(--primary); }
+
+    .empty-wish { text-align: center; padding: 72px 24px; background: #fff; border-radius: var(--radius-xl); border: 1px solid var(--border); }
+    .empty-wish .heart-icon { font-size: 60px; color: #fecdd3; margin-bottom: 16px; }
+    .empty-wish h3 { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--text-secondary); margin-bottom: 8px; }
+    .empty-wish p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; max-width: 320px; margin-left: auto; margin-right: auto; }
+
+    @media (max-width: 900px) { .wishlist-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .wishlist-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+  </style>
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <i class="fa fa-chevron-right"></i>
+    <a href="dashboard.html">Account</a>
+    <i class="fa fa-chevron-right"></i>
+    <span>Saved Items</span>
+  </div>
+
+  <div class="wishlist-page">
+    <div class="page-top">
+      <h1><i class="fa fa-heart" style="color:#ef4444;margin-right:8px;font-size:22px"></i>Saved Items</h1>
+      <button class="btn btn-outline btn-sm" onclick="clearAll()"><i class="fa fa-trash"></i> Clear All</button>
+    </div>
+    <p class="wishlist-meta" id="wish-count-label">Loading…</p>
+    <div id="wishlist-container"></div>
+  </div>
+
+  <div id="mobile-nav-root"></div>
+  <div id="drawer-root"></div>
+
+  <script src="../js/locations.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    initSharedComponents({ loggedIn: true, username: 'FRANKLIN', activeNav: 'account', relative: true });
+
+    // Seed some default saved items for demo
+    const savedIds = getFavs().length ? getFavs() : [1, 2, 4, 5, 7];
+    if (!getFavs().length) saveFavs(savedIds);
+
+    function renderWishlist() {
+      const ids = getFavs();
+      const container = document.getElementById('wishlist-container');
+      const label = document.getElementById('wish-count-label');
+
+      if (!ids.length) {
+        label.textContent = '0 saved items';
+        container.innerHTML = `
+          <div class="empty-wish">
+            <div class="heart-icon"><i class="far fa-heart"></i></div>
+            <h3>Nothing saved yet</h3>
+            <p>Tap the heart icon on any listing to save it here for easy access later.</p>
+            <button class="btn btn-primary" onclick="window.location='search.html'"><i class="fa fa-magnifying-glass"></i> Browse Listings</button>
+          </div>`;
+        return;
+      }
+
+      const items = LISTINGS.filter(l => ids.includes(l.id));
+      label.textContent = `${items.length} saved item${items.length !== 1 ? 's' : ''}`;
+
+      container.innerHTML = `<div class="wishlist-grid">${items.map(l => `
+        <div class="wish-card fade-in" id="wish-${l.id}">
+          <div class="wish-img" onclick="window.location='product.html?id=${l.id}'">
+            <img src="${l.img}" alt="${l.title}" loading="lazy">
+            <button class="wish-remove" onclick="event.stopPropagation();removeFromWishlist(${l.id})" title="Remove from saved">
+              <i class="fas fa-heart"></i>
+            </button>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title">${l.title}</div>
+            <div class="wish-price">${formatPrice(l.price)}${l.negotiable ? '<span style="font-size:10px;font-weight:500;color:var(--text-muted);margin-left:6px">Negotiable</span>' : ''}</div>
+            <div class="wish-location"><i class="fa fa-location-dot"></i> ${l.location}, ${l.state}</div>
+            <div class="wish-actions">
+              <button class="wish-btn chat" onclick="window.location='messages.html?seller=${encodeURIComponent(l.seller.name)}'"><i class="fa fa-comment-dots"></i> Chat</button>
+              <button class="wish-btn view" onclick="window.location='product.html?id=${l.id}'"><i class="fa fa-eye"></i> View</button>
+            </div>
+          </div>
+        </div>`).join('')}</div>`;
+      initScrollAnimations();
+    }
+
+    function removeFromWishlist(id) {
+      const el = document.getElementById('wish-' + id);
+      if (el) {
+        el.style.transition = 'all 0.3s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'scale(0.9)';
+        setTimeout(() => { el.remove(); }, 300);
+      }
+      const favs = getFavs().filter(f => f !== id);
+      saveFavs(favs);
+      setTimeout(renderWishlist, 350);
+      showToast('Removed from saved items', 'info');
+    }
+
+    function clearAll() {
+      if (!getFavs().length) return;
+      saveFavs([]);
+      renderWishlist();
+      showToast('All saved items cleared', 'info');
+    }
+
+    renderWishlist();
+  </script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>

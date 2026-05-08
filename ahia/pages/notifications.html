@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications – AHIA.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body { background: var(--surface-alt); }
+    .notif-page { max-width: 720px; margin: 0 auto; padding: 28px 20px 80px; }
+    .notif-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .notif-header h1 { font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+    .notif-header-actions { display: flex; gap: 10px; }
+    .notif-tab-bar { display: flex; gap: 0; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; margin-bottom: 20px; }
+    .notif-tab { flex: 1; padding: 12px 16px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: var(--transition); border-right: 1px solid var(--border); position: relative; }
+    .notif-tab:last-child { border-right: none; }
+    .notif-tab.active { background: var(--primary); color: #fff; }
+    .notif-tab .tab-badge { position: absolute; top: 8px; right: 12px; background: #ef4444; color: #fff; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .notif-tab.active .tab-badge { background: rgba(255,255,255,0.3); }
+
+    .notif-group { margin-bottom: 24px; }
+    .notif-group-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; padding: 0 4px; }
+
+    .notif-item { display: flex; align-items: flex-start; gap: 14px; background: #fff; border-radius: var(--radius-lg); padding: 16px; margin-bottom: 8px; border: 1px solid var(--border); cursor: pointer; transition: var(--transition); position: relative; overflow: hidden; }
+    .notif-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: transparent; transition: var(--transition); }
+    .notif-item.unread::before { background: var(--primary); }
+    .notif-item.unread { background: #f0fdf4; }
+    .notif-item:hover { border-color: var(--primary); transform: translateX(2px); }
+    .notif-item:hover::before { background: var(--primary); }
+
+    .notif-icon-wrap { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .notif-icon-wrap.green { background: #dcfce7; }
+    .notif-icon-wrap.blue { background: #dbeafe; }
+    .notif-icon-wrap.yellow { background: #fef9c3; }
+    .notif-icon-wrap.red { background: #fee2e2; }
+    .notif-icon-wrap.purple { background: #ede9fe; }
+    .notif-icon-wrap i { font-size: 18px; }
+    .notif-icon-wrap.green i { color: #16a34a; }
+    .notif-icon-wrap.blue i { color: #2563eb; }
+    .notif-icon-wrap.yellow i { color: #d97706; }
+    .notif-icon-wrap.red i { color: #dc2626; }
+    .notif-icon-wrap.purple i { color: #7c3aed; }
+
+    .notif-body { flex: 1; min-width: 0; }
+    .notif-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; line-height: 1.4; }
+    .notif-item.unread .notif-title { font-weight: 700; }
+    .notif-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 6px; }
+    .notif-meta { display: flex; align-items: center; gap: 10px; }
+    .notif-time { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .notif-action-link { font-size: 12px; color: var(--primary); font-weight: 600; }
+    .notif-unread-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+
+    .notif-dismiss { background: none; border: none; color: var(--text-muted); font-size: 14px; cursor: pointer; padding: 4px; transition: var(--transition); flex-shrink: 0; border-radius: var(--radius-sm); }
+    .notif-dismiss:hover { background: var(--surface-alt); color: #ef4444; }
+
+    .mark-all-btn { background: transparent; border: 1.5px solid var(--border); color: var(--text-secondary); padding: 8px 16px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .mark-all-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+    .settings-btn { background: transparent; border: 1.5px solid var(--border); color: var(--text-secondary); padding: 8px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 6px; }
+    .settings-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+
+    .empty-notif { text-align: center; padding: 60px 24px; color: var(--text-muted); }
+    .empty-notif i { font-size: 52px; margin-bottom: 16px; opacity: 0.25; }
+    .empty-notif h3 { font-size: 18px; color: var(--text-secondary); font-weight: 700; margin-bottom: 6px; }
+    .empty-notif p { font-size: 13px; }
+  </style>
+  <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <i class="fa fa-chevron-right"></i>
+    <a href="dashboard.html">Account</a>
+    <i class="fa fa-chevron-right"></i>
+    <span>Notifications</span>
+  </div>
+
+  <div class="notif-page">
+    <div class="notif-header">
+      <h1>Notifications <span id="unread-badge" style="background:var(--primary);color:#fff;font-size:13px;padding:2px 10px;border-radius:var(--radius-full);margin-left:8px;vertical-align:middle">6</span></h1>
+      <div class="notif-header-actions">
+        <button class="mark-all-btn" onclick="markAllRead()"><i class="fa fa-check-double"></i> Mark all read</button>
+        <button class="settings-btn" onclick="showToast('Notification settings coming soon','info')"><i class="fa fa-gear"></i> Settings</button>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="notif-tab-bar">
+      <div class="notif-tab active" onclick="switchTab(this,'all')">All <div class="tab-badge">6</div></div>
+      <div class="notif-tab" onclick="switchTab(this,'messages')">Messages <div class="tab-badge">2</div></div>
+      <div class="notif-tab" onclick="switchTab(this,'listings')">Listings</div>
+      <div class="notif-tab" onclick="switchTab(this,'account')">Account <div class="tab-badge">4</div></div>
+    </div>
+
+    <!-- TODAY -->
+    <div class="notif-group">
+      <div class="notif-group-label">Today</div>
+
+      <div class="notif-item unread fade-in" id="n1">
+        <div class="notif-icon-wrap blue"><i class="fa fa-comment-dots"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">New message from Chukwuemeka T.</div>
+          <div class="notif-desc">Okay deal! Where can we meet? I'm in Enugu, Ogui road.</div>
+          <div class="notif-meta">
+            <span class="notif-time"><i class="fa fa-clock"></i> 10:23 AM</span>
+            <a href="messages.html" class="notif-action-link">Reply →</a>
+          </div>
+        </div>
+        <div class="notif-unread-dot"></div>
+        <button class="notif-dismiss" onclick="dismissNotif('n1')" title="Dismiss"><i class="fa fa-xmark"></i></button>
+      </div>
+
+      <div class="notif-item unread fade-in" id="n2">
+        <div class="notif-icon-wrap yellow"><i class="fa fa-eye"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Your listing is getting views!</div>
+          <div class="notif-desc">iPhone 16 Pro Max has been viewed 12 times today. Consider boosting it to reach more buyers.</div>
+          <div class="notif-meta">
+            <span class="notif-time"><i class="fa fa-clock"></i> 9:45 AM</span>
+            <a href="my-listings.html" class="notif-action-link">View listing →</a>
+          </div>
+        </div>
+        <div class="notif-unread-dot"></div>
+        <button class="notif-dismiss" onclick="dismissNotif('n2')" title="Dismiss"><i class="fa fa-xmark"></i></button>
+      </div>
+
+      <div class="notif-item unread fade-in" id="n3">
+        <div class="notif-icon-wrap red"><i class="fa fa-mobile-screen"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">New device login detected</div>
+          <div class="notif-desc">A new device logged into your account from Enugu, Nigeria. If this wasn't you, secure your account immediately.</div>
+          <div class="notif-meta">
+            <span class="notif-time"><i class="fa fa-clock"></i> 8:02 AM</span>
+            <a href="settings.html" class="notif-action-link">Secure account →</a>
+          </div>
+        </div>
+        <div class="notif-unread-dot"></div>
+        <button class="notif-dismiss" onclick="dismissNotif('n3')" title="Dismiss"><i class="fa fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- YESTERDAY -->
+    <div class="notif-group">
+      <div class="notif-group-label">Yesterday</div>
+
+      <div class="notif-item unread fade-in" id="n4">
+        <div class="notif-icon-wrap green"><i class="fa fa-circle-check"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Phone verification approved ✓</div>
+          <div class="notif-desc">Your phone number has been verified successfully. Your trust score has been updated.</div>
+          <div class="notif-meta">
+            <span class="notif-time"><i class="fa fa-clock"></i> Yesterday, 3:12 PM</span>
+          </div>
+        </div>
+        <div class="notif-unread-dot"></div>
+        <button class="notif-dismiss" onclick="dismissNotif('n4')" title="Dismiss"><i class="fa fa-xmark"></i></button>
+      </div>
+
+      <div class="notif-item unread fade-in" id="n5">
+        <div class="notif-icon-wrap blue"><i class="fa fa-comment-dots"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Adaeze M. replied to your message</div>
+          <div class="notif-desc">Perfect. I'll take it! How do I pay?</div>
+          <div class="notif-meta">
+            <span class="notif-time"><i class="fa fa-clock"></i> Yesterday, 1:44 PM</span>
+            <a href="messages.html" class="notif-action-link">Reply →</a>
+          </div>
+        </div>
+        <div class="notif-unread-dot"></div>
+        <button class="notif-dismiss" onclick="dismissNotif('n5')" title="Dismiss"><i class="fa fa-xmark"></i></button>
+      </div>
+
+      <div class="notif-item fade-in" id="n6">
+        <div class="notif-icon-wrap green"><i class="fa fa-bell"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">New login to your account</div>
+          <div class="notif-desc">Your account was successfully logged in from a familiar device.</div>
+          <div class="notif-meta">
+            <span class="notif-time"><i class="fa fa-clock"></i> Yesterday, 8:20 AM</span>
+          </div>
+        </div>
+        <button class="notif-dismiss" onclick="dismissNotif('n6')" title="Dismiss"><i class="fa fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- OLDER -->
+    <div class="notif-group">
+      <div class="notif-group-label">Earlier</div>
+
+      <div class="notif-item fade-in" id="n7">
+        <div class="notif-icon-wrap purple"><i class="fa fa-star"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Welcome to AHIA.ng! 🎉</div>
+          <div class="notif-desc">Your account has been created. Complete your profile to unlock all features and boost your trust score.</div>
+          <div class="notif-meta">
+            <span class="notif-time"><i class="fa fa-clock"></i> May 5, 2025</span>
+            <a href="profile.html" class="notif-action-link">Complete profile →</a>
+          </div>
+        </div>
+        <button class="notif-dismiss" onclick="dismissNotif('n7')" title="Dismiss"><i class="fa fa-xmark"></i></button>
+      </div>
+
+      <div class="notif-item fade-in" id="n8">
+        <div class="notif-icon-wrap yellow"><i class="fa fa-id-card"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Verify your identity to unlock premium</div>
+          <div class="notif-desc">Verified sellers get 3x more views and can access premium features. Upload a valid ID to get started.</div>
+          <div class="notif-meta">
+            <span class="notif-time"><i class="fa fa-clock"></i> May 5, 2025</span>
+            <a href="settings.html" class="notif-action-link">Verify now →</a>
+          </div>
+        </div>
+        <button class="notif-dismiss" onclick="dismissNotif('n8')" title="Dismiss"><i class="fa fa-xmark"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav-root"></div>
+  <div id="drawer-root"></div>
+
+  <script src="../js/locations.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    initSharedComponents({ loggedIn: true, username: 'FRANKLIN', activeNav: 'alerts', relative: true });
+    initScrollAnimations();
+
+    function dismissNotif(id) {
+      const el = document.getElementById(id);
+      el.style.transition = 'all 0.3s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(20px)';
+      el.style.maxHeight = el.offsetHeight + 'px';
+      setTimeout(() => {
+        el.style.maxHeight = '0';
+        el.style.marginBottom = '0';
+        el.style.padding = '0';
+        el.style.overflow = 'hidden';
+        setTimeout(() => el.remove(), 300);
+      }, 250);
+    }
+
+    function markAllRead() {
+      document.querySelectorAll('.notif-item.unread').forEach(el => {
+        el.classList.remove('unread');
+        el.querySelector('.notif-unread-dot')?.remove();
+      });
+      document.getElementById('unread-badge').textContent = '0';
+      document.querySelectorAll('.tab-badge').forEach(b => b.remove());
+      showToast('All notifications marked as read', 'success');
+    }
+
+    function switchTab(tab, type) {
+      document.querySelectorAll('.notif-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      // Simple filter simulation
+      const allGroups = document.querySelectorAll('.notif-group');
+      if (type === 'all') { allGroups.forEach(g => g.style.display = ''); return; }
+      // For demo just toggle visibility
+      allGroups.forEach(g => g.style.display = '');
+    }
+  </script>
+  <script src="../js/interactions.js"></script>
+</body>
+</html>
